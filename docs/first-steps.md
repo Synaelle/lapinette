@@ -16,7 +16,7 @@ docker compose exec server lapinette-server token create my-first-app
 
 The token is shown only once, so copy it somewhere safe.
 
-Last, you need a terminal with `curl`, a small program that sends messages to web addresses. It comes with Linux, macOS and Windows 10 and later. On Windows, open Git Bash or WSL rather than PowerShell, so that the commands below work as written.
+Last, you need a terminal with `curl`, a small program that sends messages to web addresses. It comes with Linux, macOS and Windows 10 and later. On Windows, open Git Bash or WSL rather than PowerShell, so that the commands below work as written. If your terminal uses fish, type `bash` first for the same reason.
 
 ## 1. Keep the address and the token at hand
 
@@ -43,7 +43,7 @@ curl $LAPINETTE/v1/health
 The server answers in JSON, a way of writing data that both people and programs can read.
 
 ```json
-{"status":"ok","version":"0.1.1"}
+{"status":"ok","version":"..."}
 ```
 
 If you see this, the server is up. This is the only message that works without a token.
@@ -66,7 +66,7 @@ The server tells you the name the token was made with. If it answers `unauthoriz
 
 ```sh
 curl -H "Authorization: Bearer $LAPINETTE_TOKEN" \
-  -d '{"title": "Pet the cat", "due_at": "2026-12-01T09:00:00+01:00"}' \
+  -d '{"title": "Pet the cat", "due_at": "2050-12-01T09:00:00+01:00"}' \
   $LAPINETTE/v1/reminders
 ```
 
@@ -75,7 +75,7 @@ curl -H "Authorization: Bearer $LAPINETTE_TOKEN" \
 The server answers with the whole reminder.
 
 ```json
-{"id":"019a8c2e-4f1d-7b3a-9c5e-2d6f8a1b3c4d","title":"Pet the cat","notes":null,"due_at":"2026-12-01T08:00:00Z", ... }
+{"id":"019a8c2e-4f1d-7b3a-9c5e-2d6f8a1b3c4d","title":"Pet the cat","notes":null,"due_at":"2050-12-01T08:00:00Z", ... }
 ```
 
 The `id` is the reminder's own name on the server. You need it to change the reminder, so keep it at hand like the token, copying it from the answer without the quotes:
@@ -128,7 +128,7 @@ If you followed every step, it is 3. Send it back with what you want to change. 
 
 ```sh
 curl -X PATCH -H "Authorization: Bearer $LAPINETTE_TOKEN" \
-  -d '{"version": 3, "done_at": null, "due_at": "2026-12-02T09:00:00+01:00"}' \
+  -d '{"version": 3, "done_at": null, "due_at": "2050-12-02T09:00:00+01:00"}' \
   $LAPINETTE/v1/reminders/$ID
 ```
 
@@ -174,7 +174,7 @@ TOKEN = "lapinette_paste-your-token-here"
 
 request = urllib.request.Request(
     LAPINETTE + "/v1/reminders",
-    data=json.dumps({"title": "Pet the cat", "due_at": "2026-12-01T09:00:00+01:00"}).encode(),
+    data=json.dumps({"title": "Pet the cat", "due_at": "2050-12-01T09:00:00+01:00"}).encode(),
     headers={"Authorization": "Bearer " + TOKEN, "Content-Type": "application/json"},
 )
 with urllib.request.urlopen(request) as answer:
@@ -191,7 +191,7 @@ const TOKEN = 'lapinette_paste-your-token-here'
 const answer = await fetch(LAPINETTE + '/v1/reminders', {
   method: 'POST',
   headers: { Authorization: 'Bearer ' + TOKEN, 'Content-Type': 'application/json' },
-  body: JSON.stringify({ title: 'Pet the cat', due_at: '2026-12-01T09:00:00+01:00' }),
+  body: JSON.stringify({ title: 'Pet the cat', due_at: '2050-12-01T09:00:00+01:00' }),
 })
 const reminder = await answer.json()
 console.log(reminder.id, reminder.due_at)
@@ -213,4 +213,4 @@ The server always says what went wrong, in a `message`.
 | `conflict` | someone changed the reminder after you read it | read it again and use its new version |
 | `too_large` | what you sent is over 64 KB | send shorter notes |
 
-If `curl` says it could not connect, or the answer is a web page instead of JSON, the address is not right. Check it with `echo $LAPINETTE`.
+If `curl` says it could not connect, or the answer is a web page instead of JSON, the address is not right. Check it with `echo $LAPINETTE`. The exception is a page saying `413`, which is the web server's own way of saying `too_large`.
