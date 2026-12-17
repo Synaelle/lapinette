@@ -1,0 +1,36 @@
+# Lapinette's server behind a reverse proxy on this machine, which gives it
+# HTTPS: nginx.conf, caddy.conf and apache.conf beside this file serve it under
+# /lapinette/ of a site. Start it from this folder with docker compose up -d,
+# then make a token for each app:
+#   docker compose exec server lapinette-server token create extension
+name: lapinette
+
+services:
+  server:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: ghcr.io/synaelle/lapinette:0
+    restart: unless-stopped
+    # only the proxy on this machine reaches it
+    ports:
+      - '127.0.0.1:${PORT:-8470}:8470'
+    environment:
+      LAPINETTE_CORS_ORIGINS: ${CORS_ORIGINS:-}
+    volumes:
+      - data:/data
+    read_only: true
+    # it needs a few MB and a handful of threads
+    mem_limit: 256m
+    pids_limit: 64
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      options:
+        max-size: 10m
+        max-file: '3'
+
+volumes:
+  data:

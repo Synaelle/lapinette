@@ -1,0 +1,8 @@
+# only what the image build needs, and never local data or secrets
+.*
+target
+android
+deploy
+docs
+extension
+**/*.log
