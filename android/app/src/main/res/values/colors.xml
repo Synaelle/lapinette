@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="launcher_background">#FD9DB5</color>
+    <color name="pocket_ground">#1B0F13</color>
+    <color name="lookout_ground">#0E0D0D</color>
+</resources>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The bunny, its eyes showing the tile behind it. Themed icons use its shape alone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.88"
+        android:scaleY="0.88"
+        android:translateX="24.63"
+        android:translateY="26.06">
+        <path
+            android:pathData="M24,32L20.4,10.3"
+            android:strokeColor="#30101E"
+            android:strokeWidth="11.5"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M39,32L42,19.5L50,24"
+            android:strokeColor="#30101E"
+            android:strokeWidth="11.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:fillColor="#30101E"
+            android:fillType="evenOdd"
+            android:pathData="M27,27h9a16,16 0,0 1,0 32h-9a16,16 0,0 1,0 -32zM20.8,42a3.2,3.2 0,1 0,6.4 0a3.2,3.2 0,1 0,-6.4 0zM35.8,42a3.2,3.2 0,1 0,6.4 0a3.2,3.2 0,1 0,-6.4 0z" />
+    </group>
+</vector>

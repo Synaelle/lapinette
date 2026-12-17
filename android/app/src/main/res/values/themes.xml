@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The window around the screens, which draw themselves in code. The calendar and the clock take the colours. -->
+    <style name="Lapinette.Pocket" parent="android:Theme.Material.NoActionBar">
+        <item name="android:datePickerStyle">@style/Lapinette.Pocket.Date</item>
+        <item name="android:timePickerStyle">@style/Lapinette.Pocket.Time</item>
+        <item name="android:windowBackground">@color/pocket_ground</item>
+        <item name="android:colorBackground">#2D1C22</item>
+        <item name="android:colorBackgroundFloating">#2D1C22</item>
+        <item name="android:colorPrimary">#2D1C22</item>
+        <item name="android:colorAccent">#FD9DB5</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Lapinette.Lookout" parent="android:Theme.Material.NoActionBar">
+        <item name="android:datePickerStyle">@style/Lapinette.Lookout.Date</item>
+        <item name="android:timePickerStyle">@style/Lapinette.Lookout.Time</item>
+        <item name="android:windowBackground">@color/lookout_ground</item>
+        <item name="android:colorBackground">#1A1817</item>
+        <item name="android:colorBackgroundFloating">#1A1817</item>
+        <item name="android:colorPrimary">#1A1817</item>
+        <item name="android:colorAccent">#F0CF8E</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Lapinette.Pocket.Date" parent="android:Widget.Material.DatePicker">
+        <item name="android:headerBackground">#412A32</item>
+    </style>
+
+    <style name="Lapinette.Pocket.Time" parent="android:Widget.Material.TimePicker">
+        <item name="android:headerBackground">#412A32</item>
+        <item name="android:numbersBackgroundColor">#412A32</item>
+    </style>
+
+    <style name="Lapinette.Lookout.Date" parent="android:Widget.Material.DatePicker">
+        <item name="android:headerBackground">#2B2725</item>
+    </style>
+
+    <style name="Lapinette.Lookout.Time" parent="android:Widget.Material.TimePicker">
+        <item name="android:headerBackground">#2B2725</item>
+        <item name="android:numbersBackgroundColor">#2B2725</item>
+    </style>
+</resources>
