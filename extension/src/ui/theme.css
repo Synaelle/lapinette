@@ -1,0 +1,229 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+/* Both looks, dark only. Pocket is very dark plum with pink, Lookout near black with a soft yellow. */
+
+@font-face {
+  font-family: 'M PLUS Rounded 1c';
+  src: url('/fonts/MPLUSRounded1c-500.woff2') format('woff2');
+  font-weight: 500;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'M PLUS Rounded 1c';
+  src: url('/fonts/MPLUSRounded1c-800.woff2') format('woff2');
+  font-weight: 800;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'M PLUS Rounded 1c';
+  src: url('/fonts/MPLUSRounded1c-LatinExt-500.woff2') format('woff2');
+  font-weight: 500;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'M PLUS Rounded 1c';
+  src: url('/fonts/MPLUSRounded1c-LatinExt-800.woff2') format('woff2');
+  font-weight: 800;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+:root {
+  color-scheme: dark;
+  --font-ui: 'M PLUS Rounded 1c', system-ui, sans-serif;
+  --radius: 8px;
+  --radius-card: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+}
+
+/* set on the page before the first paint by look.js. The settings also set it on each preview,
+   which is how both looks show at once there */
+:root,
+[data-look='pocket'] {
+  --color-ground: oklch(18.5% 0.022 356);
+  --color-card: oklch(25% 0.03 356);
+  --color-field: oklch(14.5% 0.018 356);
+  --color-button: oklch(31.5% 0.036 356);
+  --color-hover: oklch(37% 0.042 356);
+  --color-rule: oklch(29% 0.032 356);
+  --color-text: oklch(95.5% 0.014 356);
+  --color-muted: oklch(74% 0.03 356);
+  --color-box: oklch(60% 0.05 356);
+  --color-accent: oklch(80% 0.118 4);
+  --color-accent-high: oklch(86% 0.085 4);
+  --color-on-accent: oklch(23% 0.055 356);
+  --color-on-accent-muted: oklch(34% 0.075 356);
+  --color-due-field: oklch(87% 0.075 4);
+  --color-due-button: oklch(73% 0.125 4);
+  --color-error: oklch(82% 0.11 50);
+  /* the add fields: a step above the ground with a soft edge, so it is plain where to type */
+  --color-entry: oklch(25.5% 0.032 356);
+  --color-entry-edge: oklch(47% 0.05 356);
+  --color-selection: oklch(42% 0.09 4);
+}
+[data-look='lookout'] {
+  --color-ground: #0e0d0d;
+  --color-card: #1a1817;
+  --color-field: #0e0d0d;
+  --color-button: #2b2725;
+  --color-hover: #37322f;
+  --color-rule: #2b2725;
+  --color-text: #e6dfd8;
+  --color-muted: #a39a92;
+  --color-box: #7a716a;
+  --color-accent: #f0cf8e;
+  --color-accent-high: #f6deb0;
+  --color-on-accent: #231a0a;
+  --color-error: #f0a58e;
+  --color-entry: #1f1c1b;
+  --color-entry-edge: #5c544e;
+  --color-selection: #4d4126;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--color-ground);
+  color: var(--color-text);
+  font: 500 14px/20px var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-selection);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus, var(--color-accent));
+  outline-offset: -2px;
+}
+
+button,
+input,
+textarea {
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius);
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: 32px;
+  padding: 0 var(--space-3);
+  background: var(--color-button);
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+button:hover {
+  background: var(--color-hover);
+}
+button:disabled {
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+button:disabled:hover {
+  background: var(--color-button);
+}
+button.main {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+button.main:hover {
+  background: var(--color-accent-high);
+}
+/* words or an icon alone, for what is used less */
+button.plain {
+  padding: 0 var(--space-2);
+  background: none;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+button.plain:hover {
+  background: none;
+  color: var(--color-text);
+}
+button.square {
+  width: 32px;
+  padding: 0;
+}
+
+input,
+textarea {
+  min-width: 0;
+  height: 32px;
+  padding: 0 var(--space-3);
+  background: var(--color-field);
+}
+textarea {
+  height: auto;
+  padding: 6px var(--space-3);
+  resize: none;
+}
+::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+.title {
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.date {
+  display: block;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 16px;
+}
+.time {
+  flex: none;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.error {
+  color: var(--color-error);
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.grow {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
