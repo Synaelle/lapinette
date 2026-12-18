@@ -4,12 +4,10 @@ package com.synaelle.lapinette
 
 import android.annotation.SuppressLint
 import android.graphics.Paint
-import android.graphics.drawable.StateListDrawable
 import android.text.SpannableStringBuilder
 import android.text.style.ImageSpan
 import android.util.TypedValue
 import android.view.Gravity
-import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -61,7 +59,7 @@ class Headline(
     }
 }
 
-/** One reminder in the list: the box marks it done, anywhere else opens it. */
+/** One reminder in the list: the check mark marks it done, anywhere else opens it. */
 @SuppressLint("ViewConstructor")
 class ReminderRow(
     private val ui: Ui,
@@ -83,21 +81,14 @@ class ReminderRow(
 
     init {
         minimumHeight = ui.dp(60)
-        val box = View(context).apply {
-            isDuplicateParentStateEnabled = true
-            val radius = if (ui.look == Look.LOOKOUT) 12 else 7
-            background = StateListDrawable().apply {
-                addState(intArrayOf(android.R.attr.state_pressed), ui.box(ui.palette.accent, null, radius))
-                addState(intArrayOf(android.R.attr.state_focused), ui.box(0, tone.focus, radius, 3))
-                addState(intArrayOf(), ui.box(0, ui.palette.box, radius, 2))
-            }
+        val check = ui.iconButton(R.drawable.ic_check, "Done, ${reminder.title}") { done() }.apply {
+            tooltipText = if (reminder.repeat != null) "Done, until next time" else "Done"
+            background = ui.pressable(tone.button, radius = if (ui.look == Look.LOOKOUT) 20 else RADIUS)
         }
-        val check = FrameLayout(context).apply {
-            contentDescription = "Done, ${reminder.title}"
-            setPadding(ui.dp(16), 0, 0, 0)
-            setOnClickListener { done() }
-            addView(box, FrameLayout.LayoutParams(ui.dp(24), ui.dp(24), Gravity.CENTER_VERTICAL))
-            isFocusable = true
+        // the whole height of the row is the button's to tap, the square sits in its middle
+        val checkArea = FrameLayout(context).apply {
+            setPadding(ui.dp(16), 0, ui.dp(12), 0)
+            addView(check, FrameLayout.LayoutParams(ui.dp(40), ui.dp(40), Gravity.CENTER_VERTICAL))
         }
         headline.apply {
             setPadding(0, ui.dp(8), ui.dp(16), ui.dp(8))
@@ -105,7 +96,7 @@ class ReminderRow(
             setOnClickListener { open() }
             isFocusable = true
         }
-        addView(check, LayoutParams(ui.dp(52), LayoutParams.MATCH_PARENT))
+        addView(checkArea, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT))
         addView(headline, LayoutParams(0, LayoutParams.MATCH_PARENT, 1f))
     }
 
@@ -123,9 +114,9 @@ class ReminderRow(
     fun show(now: Long, until: Long?) = headline.show(until ?: at, now, due = until != null || at <= now)
 }
 
-/** Just after Done or Delete a reminder stays in its place for a moment, with Undo. */
+/** Just after Done or Delete a reminder stays in its place for a moment, with Undo and a way to close it. */
 @SuppressLint("ViewConstructor")
-class GoneRow(ui: Ui, title: String, said: String, undo: () -> Unit) : LinearLayout(ui.context) {
+class GoneRow(ui: Ui, title: String, said: String, undo: () -> Unit, close: () -> Unit) : LinearLayout(ui.context) {
     init {
         gravity = Gravity.CENTER_VERTICAL
         minimumHeight = ui.dp(60)
@@ -136,5 +127,6 @@ class GoneRow(ui: Ui, title: String, said: String, undo: () -> Unit) : LinearLay
         }
         addView(ui.column(struck, ui.text(said, 14, tone.muted).apply { setPadding(0, ui.dp(1), 0, 0) }), weighted())
         addView(ui.button("Undo", tone, onClick = undo), wrap().margins(ui, start = 12))
+        addView(ui.iconButton(R.drawable.ic_x, "Close") { close() }, LayoutParams(ui.dp(CONTROL), ui.dp(CONTROL)).margins(ui, start = 4))
     }
 }

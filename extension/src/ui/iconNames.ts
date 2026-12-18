@@ -4,6 +4,7 @@
 export const iconNames = [
   'arrow-left',
   'calendar',
+  'check',
   'circle-alert',
   'cloud-off',
   'plus',
@@ -11,6 +12,7 @@ export const iconNames = [
   'sticky-note',
   'trash-2',
   'undo-2',
+  'x',
 ] as const
 
 export type IconName = (typeof iconNames)[number]

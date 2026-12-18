@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
-<!-- One reminder in the list: the box marks it done, anywhere else opens it. Just after Done or
-     Delete it stays in its place for a moment, with Undo. -->
+<!-- One reminder in the list: the check mark marks it done, anywhere else opens it. Just after
+     Done or Delete it stays in its place for a moment, with Undo and a way to close it. -->
 <script lang="ts">
   import { everyText } from '../lib/every'
   import { formatDate, localZone } from '../lib/format'
@@ -17,6 +17,7 @@
     ondone,
     onopen,
     onundo,
+    onclose,
   }: {
     reminder: Reminder
     now: number
@@ -29,6 +30,7 @@
     ondone: () => void
     onopen: () => void
     onundo: () => void
+    onclose: () => void
   } = $props()
 
   const at = $derived(until ?? notifyAt(reminder) ?? Date.parse(reminder.due_at))
@@ -42,15 +44,18 @@
       <span class="date">{gone}</span>
     </div>
     <button type="button" onclick={onundo}><Icon name="undo-2" />Undo</button>
+    <button type="button" class="plain square" title="Close" aria-label="Close" onclick={onclose}>
+      <Icon name="x" />
+    </button>
   {:else}
     <button
       type="button"
-      class="check"
+      class="square done"
       title={reminder.repeat ? 'Done, until next time' : 'Done'}
       aria-label="Done, {reminder.title}"
       onclick={ondone}
     >
-      <span class="box"></span>
+      <Icon name="check" size={18} />
     </button>
     <button type="button" class="open" onclick={onopen}>
       <span class="text">
@@ -101,29 +106,19 @@
   .due .time {
     color: var(--color-accent);
   }
-  .check,
-  .open {
-    height: auto;
-    min-height: 46px;
-    padding: 0;
-    background: none;
+  .done {
+    margin-right: var(--space-3);
+    border-radius: var(--done-radius, var(--radius));
+    color: var(--color-muted);
   }
-  .check {
-    justify-content: flex-start;
-    width: 32px;
-  }
-  .box {
-    width: 20px;
-    height: 20px;
-    border-radius: var(--box-radius, 6px);
-    box-shadow: inset 0 0 0 2px var(--color-box);
-  }
-  .check:hover .box {
-    background: var(--color-accent);
-    box-shadow: none;
+  .done:hover {
+    color: var(--color-text);
   }
   .open {
     flex: 1 1 0;
+    height: auto;
+    min-height: 46px;
+    background: none;
     gap: var(--space-3);
     justify-content: flex-start;
     min-width: 0;

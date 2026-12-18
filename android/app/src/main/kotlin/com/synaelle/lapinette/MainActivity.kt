@@ -49,7 +49,7 @@ import com.synaelle.lapinette.lib.timestamp
 import com.synaelle.lapinette.lib.toJson
 import java.time.LocalDate
 
-private const val UNDO_MS = 6000L
+private const val UNDO_MS = 4000L
 private const val ASK_NOTIFICATIONS = 1
 
 /**
@@ -413,7 +413,7 @@ class MainActivity : Activity() {
     }
 
     private fun row(item: Item, big: Boolean = false, snoozable: Boolean = false): View {
-        item.gone?.let { gone -> return GoneRow(ui, gone.reminder.title, gone.said) { undo() } }
+        item.gone?.let { gone -> return GoneRow(ui, gone.reminder.title, gone.said, { undo() }, { handler.removeCallbacks(forget); forget.run() }) }
         val row = ReminderRow(
             ui,
             item.reminder,

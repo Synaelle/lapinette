@@ -64,7 +64,7 @@
   .panel .row + .row {
     box-shadow: inset 0 1px 0 var(--color-rule);
   }
-  /* a title, a time left and a box to tick, as bars */
+  /* a title, a time left and the done button, as bars */
   i,
   b {
     height: 4px;
@@ -79,7 +79,7 @@
     width: 8px;
     height: 8px;
     border-radius: 2px;
-    box-shadow: inset 0 0 0 1.5px var(--color-box);
+    background: var(--color-button);
   }
   .panel u {
     border-radius: 50%;

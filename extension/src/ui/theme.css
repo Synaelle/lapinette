@@ -61,7 +61,6 @@
   --color-rule: oklch(29% 0.032 356);
   --color-text: oklch(95.5% 0.014 356);
   --color-muted: oklch(74% 0.03 356);
-  --color-box: oklch(60% 0.05 356);
   --color-accent: oklch(80% 0.118 4);
   --color-accent-high: oklch(86% 0.085 4);
   --color-on-accent: oklch(23% 0.055 356);
@@ -83,7 +82,6 @@
   --color-rule: #2b2725;
   --color-text: #e6dfd8;
   --color-muted: #a39a92;
-  --color-box: #7a716a;
   --color-accent: #f0cf8e;
   --color-accent-high: #f6deb0;
   --color-on-accent: #231a0a;

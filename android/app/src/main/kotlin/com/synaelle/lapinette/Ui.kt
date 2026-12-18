@@ -51,7 +51,6 @@ class Palette(
     val ground: Int,
     val card: Int,
     val rule: Int,
-    val box: Int,
     val accent: Int,
     val onAccent: Int,
     /** The add fields, a step above the ground with a soft edge, so it is plain where to type. */
@@ -66,7 +65,7 @@ class Palette(
         private fun c(rgb: Int) = rgb or 0xFF000000.toInt()
 
         private val pocket = Palette(
-            ground = c(0x1B0F13), card = c(0x2D1C22), rule = c(0x38252C), box = c(0x997481),
+            ground = c(0x1B0F13), card = c(0x2D1C22), rule = c(0x38252C),
             accent = c(0xFD9DB5), onAccent = c(0x30101E),
             entry = c(0x2F1C23), entryEdge = c(0x724F5C), entryHint = c(0xBDADB2), selection = c(0x743647),
             plain = Tone(
@@ -86,7 +85,7 @@ class Palette(
             focus = c(0xF0CF8E),
         )
         private val lookout = Palette(
-            ground = c(0x0E0D0D), card = c(0x1A1817), rule = c(0x2B2725), box = c(0x7A716A),
+            ground = c(0x0E0D0D), card = c(0x1A1817), rule = c(0x2B2725),
             accent = c(0xF0CF8E), onAccent = c(0x231A0A),
             entry = c(0x1F1C1B), entryEdge = c(0x5C544E), entryHint = c(0xAEA8A3), selection = c(0x4D4126),
             plain = lookoutTone,

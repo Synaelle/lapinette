@@ -21,7 +21,7 @@
 
   let { look: startLook, resting }: { look: Look; resting: RestingPose } = $props()
 
-  const UNDO_MS = 6000
+  const UNDO_MS = 4000
   const live = liveState()
   const time = clock()
   const zone = localZone()
@@ -95,6 +95,11 @@
     leave(before, 'Deleted', { type: 'restore', reminder: before })
   }
 
+  function close() {
+    clearTimeout(goneTimer)
+    gone = null
+  }
+
   async function undo() {
     if (!gone) return
     const { undo: message } = gone
@@ -128,6 +133,7 @@
     ondone={() => void markDone(item.reminder)}
     onopen={() => (opened = item.key)}
     onundo={() => void undo()}
+    onclose={close}
   />
 {/snippet}
 
@@ -364,7 +370,7 @@
     scrollbar-width: thin;
   }
   .panel {
-    --box-radius: 50%;
+    --done-radius: 50%;
     border-radius: var(--radius-card);
     background: var(--color-card);
   }

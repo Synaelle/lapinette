@@ -146,12 +146,11 @@ class LookPreview(private val ui: Ui, private val shown: Look) : View(ui.context
         }
     }
 
-    /** A box to tick, a title and a time left, in 22 units of height. */
+    /** The done button, a title and a time left, in 22 units of height. */
     private fun row(canvas: Canvas, w: Float, top: Float, title: Float, time: Int, boxRadius: Float) {
-        shape.set(20.75f, top + 6.75f, 29.25f, top + 15.25f)
-        paint.style = Paint.Style.STROKE
-        paint.strokeWidth = 1.5f
-        paint.color = palette.box
+        shape.set(20f, top + 6f, 30f, top + 16f)
+        paint.style = Paint.Style.FILL
+        paint.color = palette.plain.button
         canvas.drawRoundRect(shape, boxRadius, boxRadius, paint)
         canvas.bar(palette.plain.text, 37, top + 8.5f, 37 + title, top + 13.5f, 2.5f)
         canvas.bar(time, w - 34, top + 8.5f, w - 20, top + 13.5f, 2.5f)
