@@ -5,6 +5,7 @@
   import { tick } from 'svelte'
   import { formatDate, localZone } from '../lib/format'
   import { send, type Message } from '../lib/messages'
+  import { EARLY_MS } from '../lib/notify'
   import { notifyAt } from '../lib/reminder'
   import { rankTimes, snoozeDefaults } from '../lib/usage'
   import { parseWhen } from '../lib/when'
@@ -20,13 +21,15 @@
 
   let when = $state('')
   let error = $state<string | null>(null)
+  let busy = false
   let input: HTMLInputElement | undefined = $state()
 
+  // one snoozed, moved or done from elsewhere meanwhile is not this window's to change any more
   const reminders = $derived(
     ids
       .map((id) => live.current?.reminders[id])
       .filter((reminder) => reminder !== undefined)
-      .filter((reminder) => notifyAt(reminder) !== null),
+      .filter((reminder) => (notifyAt(reminder) ?? Infinity) <= time.now + EARLY_MS),
   )
   const parsed = $derived(parseWhen(when, time.now, zone))
   const only = $derived(reminders.length === 1 ? reminders[0] : undefined)
@@ -56,20 +59,26 @@
   }
 
   async function act(messages: Message[]) {
+    // a second click would act again, and skip a repeating reminder's next time
+    if (busy) return
+    busy = true
     error = null
     try {
       for (const message of messages) await send(message)
       window.close()
     } catch (reason) {
       error = reason instanceof Error ? reason.message : String(reason)
+      busy = false
     }
   }
 </script>
 
+<svelte:window onkeydown={(event) => event.key === 'Escape' && window.close()} />
+
 {#if live.current}
   <main>
     {#if reminders.length === 0}
-      <p>Already done</p>
+      <p>No longer due</p>
     {:else}
       <header>
         <div class="text">
@@ -111,10 +120,14 @@
               {/each}
             </div>
           {/if}
-          <button
-            type="button"
-            onclick={() => void act(reminders.map(({ id }) => ({ type: 'done', id })))}>Done</button
-          >
+          <!-- elsewhere the notification has its own Done, and here it is one slip away from Snooze -->
+          {#if __BROWSER__ === 'firefox'}
+            <button
+              type="button"
+              onclick={() => void act(reminders.map(({ id }) => ({ type: 'done', id })))}
+              >Done</button
+            >
+          {/if}
         </div>
       </form>
     {/if}
