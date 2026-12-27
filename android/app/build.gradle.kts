@@ -6,7 +6,7 @@ plugins {
 // release build comes out unsigned.
 val keystoreFile: String? = System.getenv("LAPINETTE_KEYSTORE_FILE")
 
-val appVersion = "0.1.0"
+val appVersion = "0.2.0"
 
 android {
     namespace = "com.synaelle.lapinette"
