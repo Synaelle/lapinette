@@ -7,7 +7,7 @@
 
 # The build runs on the machine's own platform and cross-compiles for the
 # image's: much faster than emulating an ARM machine for the whole build.
-FROM --platform=$BUILDPLATFORM rust:1.100.0-trixie@sha256:e19840879045c951c905d0eaa9887f3439c62000e429963371b376bac8d38c31 AS build
+FROM --platform=$BUILDPLATFORM rust:1.100.0-trixie@sha256:e84068000361bf3d4a5ba2b7647f62893528b1eb9f847d7a23b493f5ce8ea254 AS build
 ARG TARGETARCH
 ARG TARGETVARIANT
 WORKDIR /src
@@ -35,7 +35,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
  && install -D "target/$target/release/lapinette-server" /out/bin/lapinette-server \
  && install -d -m 700 /out/root/data
 
-FROM gcr.io/distroless/cc-debian13:nonroot@sha256:cb87acc574abe719b6e5c547384defa2f7b1f24af9605d3f618cf852495d8be2
+FROM gcr.io/distroless/cc-debian13:nonroot@sha256:147226966a55b5d45e282d5c504872f2b0abcc2ef2a3a7eba44f8e175f872bdd
 COPY --from=build /out/bin/ /usr/local/bin/
 # the volume takes this folder's owner and mode when it is first made
 COPY --from=build --chown=65532:65532 /out/root/ /
